@@ -166,9 +166,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background-color: var(--color-ink);
-      color: var(--color-brand-text);
-      padding: 8px 16px;
+      background-color: var(--color-brand);
+      color: var(--color-ink);
+      padding: 6px 22px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 800;
@@ -394,10 +394,10 @@
     }
 
     .stat-tag {
-      font-size: 8px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       color: #b0b0b0;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       margin-bottom: 6px;
       display: flex;
       align-items: center;
@@ -417,15 +417,14 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      border-left: 2px solid var(--color-brand-soft);
       background-color: #fcfcfc;
       padding: 8px 10px;
       border-radius: 8px;
     }
 
     .stat-icon {
-      width: 32px;
-      height: 32px;
+      width: 24px;
+      height: 24px;
       background-color: var(--color-brand-soft);
       mask-size: contain;
       mask-repeat: no-repeat;
@@ -436,15 +435,15 @@
     }
 
     .stat-info {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       line-height: 1.25;
       color: var(--color-ink);
     }
 
     .stat-info span {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 400;
       color: var(--color-text-muted);
       margin-top: 1px;
@@ -453,22 +452,22 @@
     /* Positions for absolute desktop cards */
     .sc-1 {
       top: 12%;
-      right: 2%;
+      right: -2%;
     }
 
     .sc-2 {
       top: 30%;
-      right: -5%;
+      right: -9%;
     }
 
     .sc-3 {
       top: 48%;
-      right: -1%;
+      right: -5%;
     }
 
     .sc-4 {
       top: 66%;
-      right: 2%;
+      right: -2%;
     }
 
     /* Expert Pill Badge */
@@ -509,6 +508,10 @@
 
     /* Responsive Hero */
     @media (max-width: 1023px) {
+      .hero {
+        padding-top: 24px;
+      }
+
       .hero-inner {
         flex-direction: column;
         align-items: center;
@@ -518,7 +521,16 @@
       .hero-content {
         width: 100%;
         align-items: center;
-        padding-bottom: 40px;
+        padding-top: 14px;
+        padding-bottom: 30px;
+      }
+
+      .badge-free {
+        align-self: flex-start;
+      }
+
+      .hero-title {
+        margin-top: 16px;
       }
 
       .hero-desc-box {
@@ -537,8 +549,8 @@
 
       .hero-visual {
         width: 100%;
-        height: 440px;
-        margin-top: 20px;
+        height: 400px;
+        margin-top: 10px;
         overflow: hidden;
       }
 
@@ -557,10 +569,10 @@
       /* Desktop float cards hidden, shown in grid on mobile instead */
       .hero-float-grid-mobile {
         display: grid !important;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
         gap: 12px;
         width: 100%;
-        max-width: 500px;
+        max-width: 640px;
         margin: 24px 0;
         padding: 0 16px;
       }
@@ -568,6 +580,29 @@
       .hero-float-grid-mobile .stat-card {
         position: static;
         width: 100%;
+      }
+
+      .hero-float-grid-mobile .stat-inner {
+        padding: 10px 14px;
+      }
+
+      .hero-float-grid-mobile .stat-tag {
+        font-size: 10.5px;
+        margin-bottom: 8px;
+      }
+
+      .hero-float-grid-mobile .stat-info {
+        font-size: 17px;
+        margin-top: -2px;
+      }
+
+      .hero-float-grid-mobile .stat-info span {
+        font-size: 13.5px;
+      }
+
+      .hero-float-grid-mobile .stat-icon {
+        width: 24px;
+        height: 24px;
       }
 
       .hero-visual-desktop-elements {
@@ -643,6 +678,10 @@
         grid-template-columns: 1fr;
         gap: 20px;
       }
+
+      .instruction-card {
+        padding: 24px;
+      }
     }
 
     .instruction-card {
@@ -659,19 +698,24 @@
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
     }
 
+    .ins-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
     .ins-step {
-      font-size: 44px;
+      font-size: 38px;
       font-weight: 800;
       color: var(--color-brand);
       line-height: 1;
-      margin-bottom: 20px;
     }
 
     .ins-title {
-      font-size: 20px;
+      font-size: clamp(18px, 2.2vw, 22px);
       font-weight: 800;
       color: var(--color-ink);
-      margin-bottom: 12px;
     }
 
     .ins-desc {
@@ -935,8 +979,12 @@
 
     .library-header {
       text-align: center;
-      max-width: 800px;
+      max-width: 700px;
       margin: 0 auto 50px auto;
+    }
+
+    .library-header .section-desc {
+      text-align: justify;
     }
 
     .section-title {
@@ -1032,6 +1080,22 @@
       border-color: var(--color-ink);
     }
 
+    @media (max-width: 768px) {
+      .filters-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 30px;
+      }
+
+      .filter-pill {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+    }
+
     /* Prompts Library Container & Cards */
     .library-grid {
       display: grid;
@@ -1042,7 +1106,7 @@
     }
 
     .category-header {
-      font-size: clamp(20px, 2.4vw, 26px);
+      font-size: clamp(20px, 2.4vw, 24px);
       font-weight: 800;
       color: var(--color-ink);
       margin-top: 50px;
@@ -1093,10 +1157,19 @@
     }
 
     .prompt-title {
-      font-size: clamp(18px, 2.2vw, 24px);
+      font-size: clamp(18px, 2.2vw, 22px);
       font-weight: 800;
       color: var(--color-ink);
       line-height: 1.25;
+    }
+
+    .prompt-card-header .badge-pill {
+      background-color: rgba(31, 31, 31, 0.05);
+      color: var(--color-text-muted);
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 6px;
     }
 
     /* Prompt customizer fields */
@@ -1120,9 +1193,7 @@
       gap: 8px;
     }
 
-    .customizer-title::before {
-      content: '⚙️';
-    }
+
 
     .input-grid {
       display: grid;
@@ -1154,6 +1225,11 @@
       font-family: inherit;
       outline: none;
       transition: all 0.2s ease;
+    }
+
+    .input-wrapper input:hover,
+    .input-wrapper textarea:hover {
+      border-color: rgba(31, 31, 31, 0.25);
     }
 
     .input-wrapper input:focus,
@@ -1569,18 +1645,7 @@
     <span id="toast-message">Шпаргалка успешно скопирована!</span>
   </div>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="logo-container">
-        <span class="logo-dot"></span>
-        <span class="logo-text">Промпт-Гайд</span>
-      </div>
-      <div class="header-meta">
-        <span class="badge-pill">Бесплатный марафон 25 июня — 1 июля</span>
-      </div>
-    </div>
-  </header>
+
 
   <!-- HERO SECTION -->
   <section class="hero">
@@ -1591,8 +1656,6 @@
       <!-- Left text column -->
       <div class="hero-content">
         <span class="badge-free">
-          <img src="assets/mask-gift.png" alt=""
-            style="background-color: var(--color-brand-text); -webkit-mask-image: url('assets/mask-gift.png'); mask-image: url('assets/mask-gift.png'); width: 18px; height: 18px; display: inline-block;">
           Бесплатный Гайд
         </span>
 
@@ -1731,33 +1794,41 @@
   </section>
 
   <!-- INSTRUCTIONS & BASICS -->
-  <section class="section-padding container reveal">
-    <div style="text-align: center; max-width: 700px; margin: 0 auto 50px auto;">
-      <h2 class="section-title">Как это работает?</h2>
-      <p class="section-desc">Шпаргалки — это структурированные запросы (промпты) для искусственного интеллекта. Они
-        работают по принципу трех важнейших элементов:</p>
-    </div>
-
-    <div class="instruction-grid">
-      <div class="instruction-card">
-        <div class="ins-step">01</div>
-        <h3 class="ins-title">🎭 Кто он (Роль)</h3>
-        <p class="ins-desc">Мы задаем нейросети профессиональную роль. Например: <strong>«Будь личным финансовым
-            консультантом»</strong>.</p>
+  <section class="section-padding reveal">
+    <div class="container">
+      <div class="library-header">
+        <h2 class="section-title">Как это работает?</h2>
+        <p class="section-desc">Шпаргалки — это структурированные запросы (промпты) для искусственного интеллекта. Они
+          работают по принципу трех важнейших элементов:</p>
       </div>
 
-      <div class="instruction-card">
-        <div class="ins-step">02</div>
-        <h3 class="ins-title">📥 Исходные данные</h3>
-        <p class="ins-desc">Мы описываем нашу конкретную ситуацию. Например: <strong>«У меня есть вот такие кредиты и
-            вот такой доход»</strong>.</p>
-      </div>
+      <div class="instruction-grid">
+        <div class="instruction-card">
+          <div class="ins-header">
+            <div class="ins-step">01</div>
+            <h3 class="ins-title">Кто он (Роль)</h3>
+          </div>
+          <p class="ins-desc">Мы задаем нейросети профессиональную роль. Например: <strong>«Будь личным финансовым
+              консультантом»</strong>.</p>
+        </div>
 
-      <div class="instruction-card">
-        <div class="ins-step">03</div>
-        <h3 class="ins-title">📤 Формат ответа</h3>
-        <p class="ins-desc">Мы четко указываем структуру результата. Например: <strong>«Составь почасовую таблицу на
-            неделю»</strong>.</p>
+        <div class="instruction-card">
+          <div class="ins-header">
+            <div class="ins-step">02</div>
+            <h3 class="ins-title">Исходные данные</h3>
+          </div>
+          <p class="ins-desc">Мы описываем нашу конкретную ситуацию. Например: <strong>«У меня есть вот такие кредиты и
+              вот такой доход»</strong>.</p>
+        </div>
+
+        <div class="instruction-card">
+          <div class="ins-header">
+            <div class="ins-step">03</div>
+            <h3 class="ins-title">Формат ответа</h3>
+          </div>
+          <p class="ins-desc">Мы четко указываем структуру результата. Например: <strong>«Составь почасовую таблицу на
+              неделю»</strong>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1773,9 +1844,8 @@
 
       <!-- Tabs Nav -->
       <div class="tabs-nav">
-        <button class="tab-btn active" id="tab-life" onclick="switchSection(1)">🏠 Быт, семья и личная жизнь
-          (25)</button>
-        <button class="tab-btn" id="tab-work" onclick="switchSection(2)">💼 Эффективная работа и карьера (25)</button>
+        <button class="tab-btn active" id="tab-life" onclick="switchSection(1)">Быт, семья и личная жизнь (25)</button>
+        <button class="tab-btn" id="tab-work" onclick="switchSection(2)">Эффективная работа и карьера (25)</button>
       </div>
 
       <!-- Subcategory Pills -->
@@ -1796,8 +1866,6 @@
       <div class="cta-card">
         <div class="cta-card-content">
           <div class="badge-free" style="margin-bottom: 20px;">
-            <img src="assets/mask-gift.png" alt=""
-              style="background-color: var(--color-brand-text); -webkit-mask-image: url('assets/mask-gift.png'); mask-image: url('assets/mask-gift.png'); width: 18px; height: 18px;">
             БЕСПЛАТНЫЙ МАРАФОН
           </div>
           <h2 class="cta-title">Сделайте технологии <em>своими помощниками</em></h2>
@@ -2322,19 +2390,19 @@
     const categoryNames = {
       1: {
         all: "Все категории",
-        planning: "📅 Планирование",
-        kids: "👶 Дети и семья",
-        money: "💰 Бухгалтерия",
-        health: "🍏 Здоровье и меню",
-        house: "🧹 Порядок и быт"
+        planning: "Планирование",
+        kids: "Дети и семья",
+        money: "Бухгалтерия",
+        health: "Здоровье и меню",
+        house: "Порядок и быт"
       },
       2: {
         all: "Все категории",
-        chat: "✉️ Письма и чаты",
-        report: "📊 Отчеты и презентации",
-        text: "✍️ Тексты и соцсети",
-        task: "⏱️ Управление делами",
-        table: "📈 Таблицы и аналитика"
+        chat: "Письма и чаты",
+        report: "Отчеты и презентации",
+        text: "Тексты и соцсети",
+        task: "Управление делами",
+        table: "Таблицы и аналитика"
       }
     };
 
@@ -2862,7 +2930,7 @@
       if (placeholders.length > 0) {
         customizerHTML = `
           <div class="prompt-customizer">
-            <div class="customizer-title">Заполните поля для настройки:</div>
+            <div class="customizer-title">Настройте шаблон под себя:</div>
             <div class="input-grid">
               ${placeholders.map((ph, idx) => {
                 const details = getFieldDetails(ph);
@@ -2886,7 +2954,7 @@
       card.innerHTML = `
         <div class="prompt-card-header">
           <h3 class="prompt-title">${prompt.title}</h3>
-          <span class="badge-pill">${prompt.categoryName}</span>
+          <span class="badge-pill">${prompt.categoryName.replace(/\p{Extended_Pictographic}/gu, '').trim()}</span>
         </div>
         
         ${customizerHTML}
