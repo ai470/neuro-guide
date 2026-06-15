@@ -72,6 +72,19 @@
       width: 100%;
     }
 
+    .container-hero {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px;
+      width: 100%;
+    }
+
+    @media (max-width: 1023px) {
+      .container-hero {
+        padding: 0 20px;
+      }
+    }
+
     .section-padding {
       padding: 80px 0;
     }
@@ -231,7 +244,7 @@
       position: relative;
       background-color: #f8f7f5;
       overflow: hidden;
-      padding-top: 40px;
+      padding-top: 60px;
     }
 
     .hero-bg {
@@ -265,12 +278,12 @@
       display: flex;
       flex-direction: row;
       align-items: stretch;
-      min-height: 600px;
+      min-height: 650px;
     }
 
     .hero-content {
       width: 50%;
-      padding: 60px 0 80px 0;
+      padding: 80px 0 100px 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -279,10 +292,10 @@
     }
 
     .hero-title {
-      font-size: clamp(32px, 4vw, 52px);
+      font-size: clamp(38px, 4.5vw, 62px);
       font-weight: 800;
       line-height: 1.1;
-      margin-top: 24px;
+      margin-top: 32px;
       color: var(--color-ink);
     }
 
@@ -293,27 +306,27 @@
     }
 
     .hero-subtitle {
-      font-size: clamp(16px, 1.8vw, 22px);
+      font-size: clamp(18px, 2.2vw, 25px);
       font-weight: 700;
       color: var(--color-ink);
-      margin-top: 16px;
+      margin-top: 24px;
       line-height: 1.35;
     }
 
     .hero-desc-box {
-      margin-top: 28px;
-      padding: 24px;
+      margin-top: 40px;
+      padding: 28px 36px;
       border: 1.5px solid var(--color-border);
       border-radius: 20px;
       position: relative;
-      max-width: 560px;
+      max-width: 640px;
       background-color: rgba(255, 255, 255, 0.4);
       backdrop-filter: blur(8px);
     }
 
     .hero-desc-text {
-      font-size: clamp(14px, 1.5vw, 17px);
-      line-height: 1.55;
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.65;
       color: var(--color-ink);
     }
 
@@ -355,9 +368,9 @@
     .hero-portrait {
       position: absolute;
       bottom: -40px;
-      left: 35%;
+      left: 42%;
       transform: translateX(-50%);
-      width: min(85%, 520px);
+      width: min(85%, 610px);
       height: auto;
       z-index: 11;
       pointer-events: none;
@@ -440,28 +453,28 @@
     /* Positions for absolute desktop cards */
     .sc-1 {
       top: 12%;
-      right: 10%;
+      right: 2%;
     }
 
     .sc-2 {
-      top: 32%;
-      right: 3%;
+      top: 30%;
+      right: -5%;
     }
 
     .sc-3 {
-      top: 52%;
-      right: 8%;
+      top: 48%;
+      right: -1%;
     }
 
     .sc-4 {
-      top: 72%;
-      right: 12%;
+      top: 66%;
+      right: 2%;
     }
 
     /* Expert Pill Badge */
     .expert-pill {
       position: absolute;
-      left: 10%;
+      left: 16%;
       bottom: 12%;
       z-index: 13;
       background-color: #000;
@@ -934,8 +947,10 @@
     }
 
     .section-desc {
-      font-size: 16px;
-      color: var(--color-text-muted);
+      font-size: clamp(15px, 1.8vw, 17px);
+      color: var(--color-ink);
+      font-weight: 500;
+      line-height: 1.6;
       margin-top: 16px;
     }
 
@@ -1024,6 +1039,21 @@
       gap: 30px;
       max-width: 900px;
       margin: 0 auto;
+    }
+
+    .category-header {
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 800;
+      color: var(--color-ink);
+      margin-top: 50px;
+      margin-bottom: 15px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--color-brand);
+      grid-column: 1 / -1;
+    }
+
+    .library-grid .category-header:first-child {
+      margin-top: 0;
     }
 
     .prompt-card {
@@ -1234,7 +1264,7 @@
     }
 
     .cta-title {
-      font-size: clamp(26px, 3.8vw, 42px);
+      font-size: clamp(32px, 4.5vw, 52px);
       font-weight: 800;
       color: #ffffff;
       line-height: 1.15;
@@ -1246,10 +1276,10 @@
     }
 
     .cta-desc {
-      font-size: 16px;
+      font-size: clamp(16px, 2.2vw, 22px);
       line-height: 1.6;
-      color: #b0b0b0;
-      margin-top: 18px;
+      color: #f3f3f3;
+      margin-top: 24px;
     }
 
     .cta-points-grid {
@@ -1557,7 +1587,7 @@
     <img src="assets/hero-bg.png" alt="" class="hero-bg">
     <div class="hero-gradient"></div>
 
-    <div class="container hero-inner">
+    <div class="container-hero hero-inner">
       <!-- Left text column -->
       <div class="hero-content">
         <span class="badge-free">
@@ -1619,10 +1649,7 @@
           </div>
         </div>
 
-        <div class="hero-actions">
-          <a href="#quiz" class="btn-brand hero-btn">Перейти к шпаргалкам</a>
-          <span class="hero-btn-meta">Осталось <strong>212 бесплатных мест</strong><br>на живой онлайн-марафон</span>
-        </div>
+
       </div>
 
       <!-- Right visual column with podium and portrait -->
@@ -1735,153 +1762,29 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE QUIZ SECTION -->
-  <section id="quiz" class="section-padding container reveal">
-    <div class="quiz-card">
-      <div class="quiz-label">Интерактивный Помощник</div>
-      <h2 class="quiz-title">Подберите <em>шпаргалки под себя</em></h2>
-      <p class="quiz-lead">Пройдите короткий опрос из 2 вопросов, и система моментально выберет и настроит 3 самых
-        актуальных запроса именно для ваших текущих жизненных или рабочих задач.</p>
-
-      <div id="quiz-flow">
-        <!-- Step 1 -->
-        <div class="quiz-step active" id="q-step-1">
-          <h3 class="quiz-question-title">Шаг 1: Для какой сферы жизни или работы вам нужны шпаргалки?</h3>
-          <div class="quiz-options">
-            <button class="quiz-option" onclick="selectQuizOption(1, 'life')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Дом, семья, быт и повседневные дела</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(1, 'work')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Работа, карьера и деловые задачи</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(1, 'both')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>И для жизни, и для работы (ищу общий баланс)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 2 (Life) -->
-        <div class="quiz-step" id="q-step-2-life">
-          <h3 class="quiz-question-title">Шаг 2: Какая задача в быту сейчас стоит острее всего?</h3>
-          <div class="quiz-options">
-            <button class="quiz-option" onclick="selectQuizOption(2, 'life-planning')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Разгрузить голову, навести порядок в планах и делах</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'life-kids')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Занять детей без гаджетов или помирить членов семьи</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'life-money')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Оптимизировать расходы, закрыть долги или сэкономить</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'life-health')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Собрать быстрое меню, наладить сон и здоровье</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 2 (Work) -->
-        <div class="quiz-step" id="q-step-2-work">
-          <h3 class="quiz-question-title">Шаг 2: Какая рабочая задача отнимает больше всего времени?</h3>
-          <div class="quiz-options">
-            <button class="quiz-option" onclick="selectQuizOption(2, 'work-chat')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Деловые письма, переписка в чатах, сказать «нет» клиенту</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'work-reports')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Слайды для презентаций, квартальные отчеты, Executive Summary</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'work-texts')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Посты для блогов, сценарии для Reels/Shorts, заголовки</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'work-excel')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Формулы в Excel/Google Таблицах, SQL запросы или анализ данных</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 2 (Both) -->
-        <div class="quiz-step" id="q-step-2-both">
-          <h3 class="quiz-question-title">Шаг 2: Какой главный фокус улучшения вы выберете?</h3>
-          <div class="quiz-options">
-            <button class="quiz-option" onclick="selectQuizOption(2, 'both-routine')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Экономия времени, планирование недели и делегирование рутины</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'both-finances')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Контроль финансов (семейный бюджет + рабочий учет)</span>
-            </button>
-            <button class="quiz-option" onclick="selectQuizOption(2, 'both-texts')">
-              <span class="quiz-bullet"><span class="quiz-bullet-inner"></span></span>
-              <span>Общение: вежливая переписка с коллегами и разгрузка перед сном</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="quiz-footer" id="quiz-nav-block">
-          <div class="quiz-progress-bar">
-            <div class="quiz-progress-fill" id="quiz-progress"></div>
-          </div>
-          <div class="quiz-nav-btns">
-            <button class="btn-quiz-nav" id="btn-quiz-prev" onclick="prevQuizStep()" disabled>Назад</button>
-            <button class="btn-quiz-nav primary" id="btn-quiz-next" onclick="nextQuizStep()" disabled>Далее</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quiz Results -->
-      <div id="quiz-results" class="quiz-results-container">
-        <h3 class="quiz-question-title">🎯 Ваша персональная подборка шпаргалок</h3>
-        <p class="quiz-lead" style="margin-bottom: 20px;">Настройте параметры прямо в карточках и скопируйте готовый
-          текст:</p>
-
-        <div id="quiz-results-cards" class="quiz-results-grid">
-          <!-- Dynamically populated cards will be placed here -->
-        </div>
-
-        <button class="quiz-reset-btn" onclick="resetQuiz()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.73-.73" />
-          </svg>
-          Пройти тест заново
-        </button>
-      </div>
-    </div>
-  </section>
-
   <!-- THE 50 PROMPTS LIBRARY -->
   <section id="library" class="section-padding library-section">
     <div class="container">
-      <div class="library-header reveal">
+      <div class="library-header">
         <h2 class="section-title">Библиотека из 50 шпаргалок</h2>
         <p class="section-desc">Выберите интересующий вас раздел, отфильтруйте по категории, отредактируйте параметры
           под свою задачу и скопируйте промпт в буфер обмена одним кликом.</p>
       </div>
 
       <!-- Tabs Nav -->
-      <div class="tabs-nav reveal">
+      <div class="tabs-nav">
         <button class="tab-btn active" id="tab-life" onclick="switchSection(1)">🏠 Быт, семья и личная жизнь
           (25)</button>
         <button class="tab-btn" id="tab-work" onclick="switchSection(2)">💼 Эффективная работа и карьера (25)</button>
       </div>
 
       <!-- Subcategory Pills -->
-      <div class="filters-nav reveal" id="category-filters">
+      <div class="filters-nav" id="category-filters">
         <!-- Dynamically rendered pill buttons -->
       </div>
 
       <!-- Grid list of prompts -->
-      <div class="library-grid reveal" id="prompts-list">
+      <div class="library-grid" id="prompts-list">
         <!-- Dynamically rendered prompt cards -->
       </div>
     </div>
@@ -1903,40 +1806,6 @@
             сам вел учет, принимал заявки, создавал красивые сайты и экономил вам 10+ часов в неделю без навыков
             программирования?
           </p>
-
-          <div class="cta-points-grid">
-            <div class="cta-point">
-              <span class="cta-point-icon">
-                <img src="assets/icon-tick.svg" alt="">
-              </span>
-              <span class="cta-point-text">Поймете принципы работы ИИ с полного нуля на простых жизненных
-                примерах</span>
-            </div>
-
-            <div class="cta-point">
-              <span class="cta-point-icon">
-                <img src="assets/icon-tick.svg" alt="">
-              </span>
-              <span class="cta-point-text">Увидите тренд на «вайб-кодинг» — создание сервисов на русском языке</span>
-            </div>
-
-            <div class="cta-point">
-              <span class="cta-point-icon">
-                <img src="assets/icon-tick.svg" alt="">
-              </span>
-              <span class="cta-point-text">Получите доступ к закрытому чату участниц и вводным видео-инструкциям</span>
-            </div>
-          </div>
-
-          <div class="cta-author-block">
-            <div class="cta-avatar">
-              <img src="assets/tanya-card.png" alt="Татьяна Волкова">
-            </div>
-            <p class="cta-author-quote">
-              Татьяна Волкова: <strong>«Не бойтесь технологий. Мы разберем всё по шагам, на человеческом языке, чтобы вы
-                разгрузили свою жизнь и нашли больше свободного времени для себя.»</strong>
-            </p>
-          </div>
         </div>
 
         <div class="cta-card-visual">
@@ -1952,11 +1821,6 @@
               <div class="timer-box"><span class="timer-num" id="t-mins">45</span><span class="timer-lbl">мин</span>
               </div>
             </div>
-          </div>
-
-          <div class="cta-btn-wrapper">
-            <a href="https://monterium-edu.ru/neuro-marathon" target="_blank"
-              class="btn-brand cta-btn-main">ЗАФИКСИРОВАТЬ МЕСТО И ВОЙТИ В ЧАТ</a>
           </div>
         </div>
       </div>
@@ -2474,6 +2338,333 @@
       }
     };
 
+    const cleanFields = {
+      "напишите сюда всё, что нужно сделать, прямо как думаете, без знаков препинания": {
+        label: "Ваш список дел",
+        placeholder: "Напишите ваши дела хаотичным списком, прямо как думаете"
+      },
+      "3": {
+        label: "Свободное время (в часах)",
+        placeholder: "Например: 3"
+      },
+      "перечислите дела": {
+        label: "Список дел",
+        placeholder: "Перечислите дела, которые нужно сделать"
+      },
+      "2 раза сходить на прогулку, уделить время уходу за собой, приготовить новый пирог": {
+        label: "Личные цели на неделю",
+        placeholder: "Например: сходить на прогулку, приготовить пирог..."
+      },
+      "с 9 до 18": {
+        label: "Рабочий график",
+        placeholder: "Например: с 9:00 до 18:00"
+      },
+      "список дел": {
+        label: "Список дел на неделю",
+        placeholder: "Перечислите ваши дела"
+      },
+      "сыну": {
+        label: "Пол ребенка",
+        placeholder: "Например: сыну / дочке"
+      },
+      "7": {
+        label: "Возраст ребенка / Кол-во шагов",
+        placeholder: "Например: 7"
+      },
+      "6": {
+        label: "Возраст ребенка",
+        placeholder: "Например: 6"
+      },
+      "пушистый зайчик": {
+        label: "Главный герой",
+        placeholder: "Например: пушистый зайчик / котенок"
+      },
+      "вовремя ложиться спать": {
+        label: "Полезная привычка",
+        placeholder: "Например: вовремя ложиться спать / чистить зубы"
+      },
+      "дочкой и сыном": {
+        label: "Участники спора",
+        placeholder: "Например: дочкой и сыном / коллегами"
+      },
+      "очереди за компьютером": {
+        label: "Причина спора",
+        placeholder: "Например: очереди за компьютером / уборки"
+      },
+      "2": {
+        label: "Количество участников",
+        placeholder: "Например: 2"
+      },
+      "5 и 9 лет": {
+        label: "Возраст детей",
+        placeholder: "Например: 5 и 9 лет"
+      },
+      "погулять в городе": {
+        label: "Формат проведения",
+        placeholder: "Например: погулять в городе / пикник"
+      },
+      "средний": {
+        label: "Бюджет",
+        placeholder: "Например: средний / минимальный"
+      },
+      "заправлять кровать и складывать свои вещи в шкаф": {
+        label: "Обязанности ребенка",
+        placeholder: "Например: складывать игрушки, заправлять кровать"
+      },
+      "100 000": {
+        label: "Месячный доход",
+        placeholder: "Например: 100 000"
+      },
+      "коммуналка, еда, кредиты, одежда и т.д.": {
+        label: "Основные траты",
+        placeholder: "Например: коммуналка, еда, кредиты"
+      },
+      "10%": {
+        label: "Размер накоплений",
+        placeholder: "Например: 10%"
+      },
+      "кабельное ТВ, подписки на музыку, онлайн-кинотеатры, приложения, спортзал, кружки": {
+        label: "Ваши подписки",
+        placeholder: "Перечислите подписки и регулярные платежи"
+      },
+      "Кредит 1: остаток долга 150 000 руб, платеж 7000 руб; Кредит 2: остаток 50 000 руб, платеж 3000 руб": {
+        label: "Ваши кредиты",
+        placeholder: "Например: Кредит 1: долг 150 000 руб, платеж 7000 руб..."
+      },
+      "5000": {
+        label: "Дополнительный платеж",
+        placeholder: "Например: 5000"
+      },
+      "робот-пылесос": {
+        label: "Планируемая покупка",
+        placeholder: "Например: робот-пылесос / телефон"
+      },
+      "25 000": {
+        label: "Бюджет на покупку",
+        placeholder: "Например: 25 000"
+      },
+      "правильно и сытно": {
+        label: "Тип питания / Цель",
+        placeholder: "Например: правильно и сытно / похудеть"
+      },
+      "поменьше жареного и без молока": {
+        label: "Ограничения в еде",
+        placeholder: "Например: без сахара / без глютена"
+      },
+      "полкурицы, полкабачка, три яйца, остатки сыра, сметана": {
+        label: "Продукты в холодильнике",
+        placeholder: "Перечислите продукты через запятую"
+      },
+      "делать легкую зарядку по утрам": {
+        label: "Полезная привычка",
+        placeholder: "Например: делать зарядку / пить воду"
+      },
+      "давно не занималась": {
+        label: "Уровень подготовки",
+        placeholder: "Например: начальный / давно не занималась"
+      },
+      "смотрю телевизор, листаю телефон, пью чай перед сном": {
+        label: "Ваш вечерний ритуал",
+        placeholder: "Опишите, как вы обычно проводите вечер"
+      },
+      "санаторий": {
+        label: "Место поездки",
+        placeholder: "Например: санаторий / море / горы"
+      },
+      "10": {
+        label: "Длительность (в днях)",
+        placeholder: "Например: 10"
+      },
+      "теплая, дождливая": {
+        label: "Ожидаемая погода",
+        placeholder: "Например: теплая, солнечная"
+      },
+      "отдых и лечение": {
+        label: "Цель поездки",
+        placeholder: "Например: отдых / командировка"
+      },
+      "день рождения": {
+        label: "Праздник",
+        placeholder: "Например: день рождения / Новый год"
+      },
+      "глажку белья на всю семью": {
+        label: "Бытовая задача",
+        placeholder: "Например: мытье окон / глажка белья"
+      },
+      "напишите всё накипевшее": {
+        label: "Суть проблемы (как есть)",
+        placeholder: "Опишите ситуацию своими словами, эмоционально"
+      },
+      "бухгалтерское сопровождение для небольших магазинов": {
+        label: "Услуга / Продукт",
+        placeholder: "Например: бухгалтерские услуги"
+      },
+      "владельцы малого бизнеса": {
+        label: "Целевая аудитория",
+        placeholder: "Например: молодые мамы / предприниматели"
+      },
+      "клиенту": {
+        label: "Кому отказать",
+        placeholder: "Например: клиенту / начальнику"
+      },
+      "дать огромную скидку": {
+        label: "В чем просьба",
+        placeholder: "Например: дать скидку / выйти в выходной"
+      },
+      "скопируйте и вставьте сюда весь текст из чата": {
+        label: "Текст из чата",
+        placeholder: "Вставьте скопированный текст переписки"
+      },
+      "руководства": {
+        label: "Для кого презентация",
+        placeholder: "Например: руководства / клиентов"
+      },
+      "отчет о работе отдела за квартал": {
+        label: "Тема презентации",
+        placeholder: "Например: итоги работы за квартал"
+      },
+      "за месяц приняли 50 заявок, выполнили 45, заработали 300 000 руб": {
+        label: "Сухие цифры и данные",
+        placeholder: "Перечислите ключевые показатели"
+      },
+      "вставьте ваш длинный текст": {
+        label: "Исходный текст",
+        placeholder: "Вставьте текст, который нужно сократить"
+      },
+      "тема внедрения новой CRM": {
+        label: "Тема проекта / отчета",
+        placeholder: "Например: покупка нового оборудования"
+      },
+      "директором": {
+        label: "Перед кем защита",
+        placeholder: "Например: инвесторами / директором"
+      },
+      "вставьте текст документа": {
+        label: "Текст документа",
+        placeholder: "Вставьте текст рабочего документа"
+      },
+      "я косметолог": {
+        label: "Ваша сфера работы",
+        placeholder: "Например: я кондитер / я репетитор"
+      },
+      "женщины 30+, желающие убрать первые морщины": {
+        label: "Ваши клиенты",
+        placeholder: "Опишите вашу целевую аудиторию"
+      },
+      "вставьте ваш текст": {
+        label: "Исходный текст",
+        placeholder: "Вставьте текст для переделки"
+      },
+      "Как правильно выбрать квартиру без посредников": {
+        label: "Тема статьи / поста",
+        placeholder: "Например: как начать заниматься спортом"
+      },
+      "ошибки при уходе за лицом": {
+        label: "Тема короткого видео",
+        placeholder: "Например: 3 мифа о похудении"
+      },
+      "внедрить новую программу отчетов в отделе": {
+        label: "Сложная задача",
+        placeholder: "Опишите крупную задачу, которую откладываете"
+      },
+      "вставьте текст расшифровки созвона": {
+        label: "Расшифровка созвона",
+        placeholder: "Вставьте текст разговора или заметки"
+      },
+      "список задач": {
+        label: "Список задач",
+        placeholder: "Вставьте список задач через запятую"
+      },
+      "собирать отзывы клиентов из чатов и заносить их в общую таблицу Excel": {
+        label: "Рутинная задача",
+        placeholder: "Опишите задачу, которую хотите делегировать"
+      },
+      "результаты квартала": {
+        label: "Тема совещания",
+        placeholder: "Например: планирование недели"
+      },
+      "имена клиентов": {
+        label: "Что в первом столбце",
+        placeholder: "Например: имена клиентов / даты"
+      },
+      "суммы их покупок": {
+        label: "Что во втором столбце",
+        placeholder: "Например: суммы покупок / статусы"
+      },
+      "считалась сумма только тех покупок, которые больше 5000 рублей": {
+        label: "Что нужно посчитать",
+        placeholder: "Например: считалась сумма заказов больше 5000 рублей"
+      },
+      "список продаж за месяц или ответы клиентов на опрос": {
+        label: "Ваши данные",
+        placeholder: "Вставьте данные из таблицы или опроса"
+      },
+      "артикулы товаров, начинающиеся на буквы АБ...": {
+        label: "Что нужно найти",
+        placeholder: "Например: адреса электронной почты"
+      },
+      "Клиенты": {
+        label: "Название таблицы",
+        placeholder: "Например: Users / Orders"
+      },
+      "Имя, Город, Дата_регистрации, Сумма_покупок": {
+        label: "Названия полей",
+        placeholder: "Например: id, email, created_at"
+      },
+      "Москва": {
+        label: "Критерий фильтрации",
+        placeholder: "Например: Санкт-Петербург"
+      },
+      "когда клиент заполняет форму на сайте, его данные автоматически идут в Excel-таблицу, а мне в Telegram приходит уведомление": {
+        label: "Описание автоматизации",
+        placeholder: "Опишите схему или сценарий автоматизации"
+      },
+      "8": {
+        label: "Количество слайдов",
+        placeholder: "Например: 8"
+      },
+      "5": {
+        label: "Количество советов / вопросов",
+        placeholder: "Например: 5"
+      },
+      "4": {
+        label: "Количество вопросов",
+        placeholder: "Например: 4"
+      },
+      "12": {
+        label: "Количество тем",
+        placeholder: "Например: 12"
+      },
+      "40": {
+        label: "Длительность (в секундах)",
+        placeholder: "Например: 40"
+      },
+      "45": {
+        label: "Длительность (в минутах)",
+        placeholder: "Например: 45"
+      }
+    };
+
+    function getFieldDetails(ph) {
+      const clean = cleanFields[ph];
+      if (clean) {
+        return clean;
+      }
+
+      // Fallback formatting: capitalize first letter
+      let label = ph;
+      if (label.length > 0) {
+        label = label.charAt(0).toUpperCase() + label.slice(1);
+      }
+      if (label.length > 30) {
+        label = label.substring(0, 30) + '...';
+      }
+      return {
+        label: label,
+        placeholder: ph
+      };
+    }
+
     // ── STATE MANAGEMENT ──────────────────────────────────────────
     let activeSection = 1; // 1: Life, 2: Work
     let activeCategory = "all";
@@ -2673,15 +2864,18 @@
           <div class="prompt-customizer">
             <div class="customizer-title">Заполните поля для настройки:</div>
             <div class="input-grid">
-              ${placeholders.map((ph, idx) => `
-                <div class="input-wrapper">
-                  <label>${ph.length > 30 ? ph.substring(0, 30) + '...' : ph}:</label>
-                  ${ph.length > 40 ?
-            `<textarea rows="2" placeholder="${ph}" oninput="handleInputChange(${prompt.id}, ${idx}, this.value, ${isQuizResult})"></textarea>` :
-            `<input type="text" placeholder="${ph}" oninput="handleInputChange(${prompt.id}, ${idx}, this.value, ${isQuizResult})">`
-          }
-                </div>
-              `).join('')}
+              ${placeholders.map((ph, idx) => {
+                const details = getFieldDetails(ph);
+                return `
+                  <div class="input-wrapper">
+                    <label>${details.label}:</label>
+                    ${details.placeholder.length > 40 ?
+                      `<textarea rows="2" placeholder="${details.placeholder}" oninput="handleInputChange(${prompt.id}, ${idx}, this.value, ${isQuizResult})"></textarea>` :
+                      `<input type="text" placeholder="${details.placeholder}" oninput="handleInputChange(${prompt.id}, ${idx}, this.value, ${isQuizResult})">`
+                    }
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -2716,17 +2910,42 @@
       const listContainer = document.getElementById('prompts-list');
       listContainer.innerHTML = '';
 
-      const filtered = promptsData.filter(p => {
-        const matchSec = p.section === activeSection;
-        const matchCat = activeCategory === "all" || p.category === activeCategory;
-        return matchSec && matchCat;
-      });
+      const categories = categoryNames[activeSection];
 
-      filtered.forEach(prompt => {
-        const card = createPromptCardHTML(prompt, false);
-        listContainer.appendChild(card);
-        updatePromptPreview(prompt, false);
-      });
+      if (activeCategory === "all") {
+        for (const [catKey, catLabel] of Object.entries(categories)) {
+          if (catKey === "all") continue;
+
+          const categoryPrompts = promptsData.filter(p => p.section === activeSection && p.category === catKey);
+          if (categoryPrompts.length > 0) {
+            const headerEl = document.createElement('h3');
+            headerEl.className = 'category-header';
+            headerEl.innerText = catLabel;
+            listContainer.appendChild(headerEl);
+
+            categoryPrompts.forEach(prompt => {
+              const card = createPromptCardHTML(prompt, false);
+              listContainer.appendChild(card);
+              updatePromptPreview(prompt, false);
+            });
+          }
+        }
+      } else {
+        const catLabel = categories[activeCategory];
+        if (catLabel) {
+          const headerEl = document.createElement('h3');
+          headerEl.className = 'category-header';
+          headerEl.innerText = catLabel;
+          listContainer.appendChild(headerEl);
+        }
+
+        const categoryPrompts = promptsData.filter(p => p.section === activeSection && p.category === activeCategory);
+        categoryPrompts.forEach(prompt => {
+          const card = createPromptCardHTML(prompt, false);
+          listContainer.appendChild(card);
+          updatePromptPreview(prompt, false);
+        });
+      }
     }
 
     function handleInputChange(promptId, index, value, isQuizResult) {
